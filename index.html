@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MD Mazharul Islam, IT engineering student testing AI</title>
+  <meta name="description" content="Final-year IT engineering student in Finland. I test how reliable AI answers are and build web apps that people use at work. See my projects and test results.">
+  <link rel="canonical" href="https://mahinxas.github.io/">
+
+  <!-- What people see when the link is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MD Mazharul Islam, IT engineering student testing AI">
+  <meta property="og:description" content="Final-year IT engineering student in Finland. I test how reliable AI answers are and build web apps that people use at work. See my projects and test results.">
+  <meta property="og:url" content="https://mahinxas.github.io/">
+  <meta property="og:image" content="https://mahinxas.github.io/assets/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MD Mazharul Islam. I don’t trust an AI answer until I have tested it.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#f1f5f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c2428" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="48x48">
+  <link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Facts about me that search engines can read -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "MD Mazharul Islam",
+    "url": "https://mahinxas.github.io/",
+    "email": "mailto:mazharul.islam@centria.fi",
+    "description": "Final-year Bachelor of Engineering student in Information Technology who tests AI answers and builds web apps.",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Centria University of Applied Sciences"
+    },
+    "homeLocation": {
+      "@type": "City",
+      "name": "Helsinki"
+    },
+    "knowsLanguage": [
+      "bn",
+      "en",
+      "fi"
+    ],
+    "sameAs": [
+      "https://github.com/mahinxas",
+      "https://www.linkedin.com/in/mahinxas"
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="page">
+
+<header class="site-head">
+  <a class="site-name" href="index.html">MD Mazharul Islam</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li class="cv-link"><a href="assets/cv.pdf">CV (PDF)</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- The two marks used in the test grid -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tick" viewBox="0 0 16 16"><path d="M2.5 8.5l3.7 3.7L13.5 4"/></symbol>
+  <symbol id="cross" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></symbol>
+</svg>
+
+<main id="main">
+
+<!-- ========== Who I am ========== -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Hi, I’m Mazharul.</h1>
+    <p class="claim">I don’t trust an AI answer until I have tested it.</p>
+    <p>I’m a final-year IT engineering student at Centria in Finland. My thesis asks whether better structured prompts make AI more consistent and safer when it screens CVs. I have also built two web apps that people use at work.</p>
+    <div class="buttons">
+      <a class="button solid" href="projects.html">See my projects</a>
+      <a class="button" href="mailto:mazharul.islam@centria.fi">Email me</a>
+    </div>
+    <ul class="links">
+      <li><a href="about.html#work">My background</a></li>
+      <li><a href="https://github.com/mahinxas">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/mahinxas">LinkedIn</a></li>
+    </ul>
+  </div>
+  <img class="photo" src="assets/photo.webp" width="389" height="389" alt="MD Mazharul Islam">
+</section>
+
+<!-- ========== One piece of evidence. The whole test is on the Local AI Lab page. ========== -->
+<section class="evidence" aria-labelledby="evidence-title">
+  <div>
+    <h2 id="evidence-title">I asked four AI models what this code prints. Three were wrong.</h2>
+    <p><a href="projects/local-ai-lab.html">See the whole test</a></p>
+  </div>
+  <div>
+    <pre>my_list = [1, 2, 3, 'apple', 'banana']
+print(my_list.index('apple'))</pre>
+    <table class="proof">
+      <caption class="visually-hidden">What each model answered. The right answer is 3.</caption>
+      <thead>
+      <tr>
+        <th scope="col">gemma3</th>
+        <th scope="col">llama3.2</th>
+        <th scope="col">phi4-mini</th>
+        <th scope="col">qwen3</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td class="fail"><svg class="mark" aria-hidden="true"><use href="#cross"/></svg><span class="visually-hidden">fail</span><span class="said">said 2</span></td>
+        <td class="fail"><svg class="mark" aria-hidden="true"><use href="#cross"/></svg><span class="visually-hidden">fail</span><span class="said">said 0</span></td>
+        <td class="fail"><svg class="mark" aria-hidden="true"><use href="#cross"/></svg><span class="visually-hidden">fail</span><span class="said">said 2</span></td>
+        <td class="pass"><svg class="mark" aria-hidden="true"><use href="#tick"/></svg><span class="visually-hidden">pass</span><span class="said">said 3</span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <ul class="links">
+    <li><a href="mailto:mazharul.islam@centria.fi">Email</a></li>
+    <li><a href="https://github.com/mahinxas">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/mahinxas">LinkedIn</a></li>
+  </ul>
+  <p>This site uses no cookies and no trackers.</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vuoro: a shift app I attacked to make it safer</title>
+  <meta name="description" content="A shift and working hours app for a restaurant franchise with two shops. I attacked a copy, found four security issues and fixed them. All 36 tests then passed.">
+  <link rel="canonical" href="https://mahinxas.github.io/projects/vuoro.html">
+
+  <!-- What people see when the link is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vuoro: a shift app I attacked to make it safer">
+  <meta property="og:description" content="A shift and working hours app for a restaurant franchise with two shops. I attacked a copy, found four security issues and fixed them. All 36 tests then passed.">
+  <meta property="og:url" content="https://mahinxas.github.io/projects/vuoro.html">
+  <meta property="og:image" content="https://mahinxas.github.io/assets/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MD Mazharul Islam. I don’t trust an AI answer until I have tested it.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#f1f5f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c2428" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="48x48">
+  <link rel="preload" href="../fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="page">
+
+<header class="site-head">
+  <a class="site-name" href="../index.html">MD Mazharul Islam</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../projects.html" aria-current="true">Projects</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      <li class="cv-link"><a href="../assets/cv.pdf">CV (PDF)</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<div class="title">
+  <h1>How can staff clock in with a short code that is hard for anyone else to guess?</h1>
+  <p>Vuoro, a shift and working hours app</p>
+</div>
+
+<section class="spread">
+  <div class="q"><h2>Quick facts</h2></div>
+  <div class="a">
+    <dl class="facts">
+      <dt>Dates</dt>
+      <dd>Live since November 2026</dd>
+      <dt>My role</dt>
+      <dd>I built the app and tested its security.</dd>
+      <dt>Tools</dt>
+      <dd>PocketBase, JavaScript, Docker, Caddy</dd>
+      <dt>Status</dt>
+      <dd>In use at a restaurant franchise with two shops</dd>
+      <dt>Links</dt>
+      <dd><a href="https://github.com/mahinxas/vuoro-shift-app">Code on GitHub</a>, with all real names removed, and <a href="https://github.com/mahinxas/vuoro-shift-app/blob/main/docs/security/security-test-2026-11-26.md">the security test report</a></dd>
+    </dl>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="q"><h2>Why it matters</h2></div>
+  <div class="a">
+    <p>Working hours decide pay. If someone can guess a colleague’s code or change a time, the hours are wrong and so is the pay. A small app needs careful testing too.</p>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="q"><h2>What I did</h2></div>
+  <div class="a">
+    <p>I built the app. Then I made a copy of it and attacked the copy, so the real staff were not disturbed. I fixed what I found and ran the attacks again.</p>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="q"><h2>What works today</h2></div>
+  <div class="a">
+    <ul>
+      <li>Staff clock in with a PIN.</li>
+      <li>The owner approves corrections and exports the monthly hours as a PDF.</li>
+    </ul>
+    <h3>What the attack tests found</h3>
+    <p class="lead">The tests found <mark>four security issues</mark>. After I fixed them, all 36 attack tests passed.</p>
+    <p>One example: the first version could have allowed someone to guess a staff code in about an hour. It limited each device, but not all devices together. The fix limits guesses across all unknown devices.</p>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="q"><h2>What it does not show</h2></div>
+  <div class="a">
+    <ul>
+      <li>The 36 tests show that those 36 attacks fail. They say nothing about an attack I did not think of.</li>
+      <li>I tested my own app. Someone who did not build it could find things I missed.</li>
+      <li>A four digit code is still short. My report lists this and the other risks that remain.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="q"><h2>How to repeat it</h2></div>
+  <div class="a">
+    <p>The public code has no real names or data. Download <a href="https://github.com/pocketbase/pocketbase/releases">PocketBase 0.40.6</a>, put it in the project’s <code>server</code> folder and run this there:</p>
+     <pre>PIN_SECRET=change-me OWNER_PIN=1234 ./pocketbase serve \
+--dir ./pb_data --hooksDir ./pb_hooks \
+--migrationsDir ./pb_migrations \
+--publicDir ./pb_public</pre>
+     <p>Then open <code>http://127.0.0.1:8090</code> and sign in as the owner with the code 1234.</p>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="q"><h2>Next project</h2></div>
+  <div class="a">
+    <p class="question"><a href="fairprompt.html">Do structured prompts make AI more consistent and safer when it screens CVs?</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <ul class="links">
+    <li><a href="mailto:mazharul.islam@centria.fi">Email</a></li>
+    <li><a href="https://github.com/mahinxas">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/mahinxas">LinkedIn</a></li>
+  </ul>
+  <p>This site uses no cookies and no trackers.</p>
+</footer>
+
+</div>
+</body>
+</html>

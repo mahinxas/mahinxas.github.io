@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FairPrompt: structured prompts for CV screening</title>
+  <meta name="description" content="My bachelor’s thesis in progress. It asks whether structured prompts give more consistent and safer AI answers than free-form prompts when AI screens CVs.">
+  <link rel="canonical" href="https://mahinxas.github.io/projects/fairprompt.html">
+
+  <!-- What people see when the link is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FairPrompt: structured prompts for CV screening">
+  <meta property="og:description" content="My bachelor’s thesis in progress. It asks whether structured prompts give more consistent and safer AI answers than free-form prompts when AI screens CVs.">
+  <meta property="og:url" content="https://mahinxas.github.io/projects/fairprompt.html">
+  <meta property="og:image" content="https://mahinxas.github.io/assets/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MD Mazharul Islam. I don’t trust an AI answer until I have tested it.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#f1f5f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c2428" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="48x48">
+  <link rel="preload" href="../fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="page">
+
+<header class="site-head">
+  <a class="site-name" href="../index.html">MD Mazharul Islam</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../projects.html" aria-current="true">Projects</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      <li class="cv-link"><a href="../assets/cv.pdf">CV (PDF)</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<div class="title">
+  <h1>Do structured prompts give more consistent and safer AI answers than free-form prompts when AI is used to screen CVs?</h1>
+  <p>FairPrompt, my bachelor’s thesis</p>
+</div>
+
+<section class="spread">
+  <div class="q"><h2>Quick facts</h2></div>
+  <div class="a">
+    <dl class="facts">
+      <dt>Dates</dt>
+      <dd>2026, in progress</dd>
+      <dt>My role</dt>
+      <dd>Thesis author. I built the web app and the experiment runner.</dd>
+      <dt>Tools</dt>
+      <dd>React, TypeScript, Firebase, Gemini API</dd>
+      <dt>Status</dt>
+      <dd>In progress. No results to publish yet.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="q"><h2>Why it matters</h2></div>
+  <div class="a">
+    <p>When an employer uses AI to screen CVs, somebody has to write the instructions. If the answer changes because the instructions were worded differently, an applicant can be rejected because of the wording and not because of the CV.</p>
+    <p>A fixed structure might reduce that. I want to measure it before I believe it.</p>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="q"><h2>What I did</h2></div>
+  <div class="a">
+    <p>I built a web app, a guided prompt builder and an experiment runner.</p>
+    <ul>
+      <li>The prompt builder guides you through a structured prompt and checks it for bias and privacy problems.</li>
+      <li>The experiment runner compares structured prompts with free-form prompts.</li>
+    </ul>
+    <p>All the CVs are fictional, so no real applicant’s data is used. The API key, which gives access to the AI model, stays on the server and never reaches the browser.</p>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="q"><h2>What I found</h2></div>
+  <div class="a">
+    <p>The thesis is still in progress and I have no results to publish, so this page describes only the method.</p>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="q"><h2>What it does not show</h2></div>
+  <div class="a">
+    <ul>
+      <li>It does not show that structured prompts are better. That is the open question.</li>
+      <li>The CVs are fictional. Real CVs and real hiring are messier.</li>
+      <li>I use the Gemini API, so the results may not be the same for other AI models.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="q"><h2>Next project</h2></div>
+  <div class="a">
+    <p class="question"><a href="local-ai-lab.html">Which small AI model can a student run on an ordinary laptop, and when is it wrong?</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <ul class="links">
+    <li><a href="mailto:mazharul.islam@centria.fi">Email</a></li>
+    <li><a href="https://github.com/mahinxas">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/mahinxas">LinkedIn</a></li>
+  </ul>
+  <p>This site uses no cookies and no trackers.</p>
+</footer>
+
+</div>
+</body>
+</html>

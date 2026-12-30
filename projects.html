@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects by MD Mazharul Islam</title>
+  <meta name="description" content="Four main projects and two smaller ones: a thesis on AI and CV screening, a test of small AI models, and two web apps that people use at work.">
+  <link rel="canonical" href="https://mahinxas.github.io/projects.html">
+
+  <!-- What people see when the link is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects by MD Mazharul Islam">
+  <meta property="og:description" content="Four main projects and two smaller ones: a thesis on AI and CV screening, a test of small AI models, and two web apps that people use at work.">
+  <meta property="og:url" content="https://mahinxas.github.io/projects.html">
+  <meta property="og:image" content="https://mahinxas.github.io/assets/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MD Mazharul Islam. I don’t trust an AI answer until I have tested it.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#f1f5f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c2428" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="48x48">
+  <link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="page">
+
+<header class="site-head">
+  <a class="site-name" href="index.html">MD Mazharul Islam</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li class="cv-link"><a href="assets/cv.pdf">CV (PDF)</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<div class="title">
+  <h1>Projects</h1>
+  <p>Each project starts with a question, followed by what I know so far.</p>
+</div>
+
+<article class="spread">
+  <div class="q">
+    <h2 class="question"><a href="projects/fairprompt.html">Do structured prompts make AI more consistent and safer when it screens CVs?</a></h2>
+    <p class="who">FairPrompt, my bachelor’s thesis</p>
+  </div>
+  <div class="a">
+    <p class="lead">In progress. There are no results to publish yet.</p>
+    <p>I built a web app that helps you write a structured prompt and checks it for bias and privacy problems. I also built an experiment runner that compares structured prompts with free-form ones. It uses only fictional CVs.</p>
+    <ul class="links"><li><a href="projects/fairprompt.html">Read about the method</a></li></ul>
+  </div>
+</article>
+
+<article class="spread">
+  <div class="q">
+    <h2 class="question"><a href="projects/local-ai-lab.html">Which small AI model can a student run on an ordinary laptop, and when is it wrong?</a></h2>
+    <p class="who">Local AI Lab Starter, December 2026</p>
+  </div>
+  <div class="a">
+    <p class="lead">The most accurate model was also the slowest.</p>
+    <p>qwen3:4b passed all 9 graded tasks but took 54.9 seconds per answer on average. phi4-mini passed 7 and took 1.9 seconds. I tested four models on a laptop with 8 GB of memory.</p>
+    <ul class="links">
+      <li><a href="projects/local-ai-lab.html">Read the results</a></li>
+      <li><a href="https://github.com/mahinxas/local-ai-lab-starter">Code on GitHub</a></li>
+    </ul>
+  </div>
+</article>
+
+<article class="spread">
+  <div class="q">
+    <h2 class="question"><a href="projects/client-messaging.html">How can an accounting firm send reminders to its clients from one place, in Finnish or English?</a></h2>
+    <p class="who">Client Messaging System, internship, July to November 2026</p>
+  </div>
+  <div class="a">
+    <p class="lead">Staff use the app to send reminders by email and SMS.</p>
+    <p>I was the only IT person at Tilikartta Oy, an accounting firm in Vantaa, and worked directly with the owner. I planned, built, tested and deployed the app during a 540 hour internship. The code is private.</p>
+    <ul class="links"><li><a href="projects/client-messaging.html">Read what I built</a></li></ul>
+  </div>
+</article>
+
+<article class="spread">
+  <div class="q">
+    <h2 class="question"><a href="projects/vuoro.html">How can staff clock in with a short code that is hard for anyone else to guess?</a></h2>
+    <p class="who">Vuoro, live since November 2026</p>
+  </div>
+  <div class="a">
+    <p class="lead">I attacked a copy of my own app and found <mark>four security issues</mark>.</p>
+    <p>After I fixed them, all 36 attack tests passed. Vuoro is a shift and working hours app for a restaurant franchise with two shops.</p>
+    <ul class="links">
+      <li><a href="projects/vuoro.html">Read what I found and fixed</a></li>
+      <li><a href="https://github.com/mahinxas/vuoro-shift-app">Code on GitHub</a></li>
+    </ul>
+  </div>
+</article>
+
+<section class="spread" aria-labelledby="smaller-title">
+  <div class="q"><h2 id="smaller-title">Two smaller projects</h2></div>
+  <div class="a">
+    <h3>LeAIrn HR, 2026</h3>
+    <p>A learning platform that teaches recruiters to use AI carefully. It comes from an Erasmus+ programme in Porto, Portugal, and I built most of it. Made with React and Firebase. <a href="https://github.com/mahinxas/LearnAI_hr">LeAIrn HR code on GitHub</a></p>
+
+    <h3>ConnectBlood, autumn 2025</h3>
+    <p>A web app that connects blood banks and donors. Four students built it together with Hochschule Darmstadt in Germany. My part was the database structure, the login and security rules, the homepage and the documentation. <a href="https://connectblood-app.web.app/">Open ConnectBlood</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <ul class="links">
+    <li><a href="mailto:mazharul.islam@centria.fi">Email</a></li>
+    <li><a href="https://github.com/mahinxas">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/mahinxas">LinkedIn</a></li>
+  </ul>
+  <p>This site uses no cookies and no trackers.</p>
+</footer>
+
+</div>
+</body>
+</html>

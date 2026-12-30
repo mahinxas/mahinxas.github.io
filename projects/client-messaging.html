@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Client Messaging System: my internship project</title>
+  <meta name="description" content="During a 540 hour internship at an accounting firm in Vantaa I built a web app that staff use to send clients email and SMS reminders in Finnish or English.">
+  <link rel="canonical" href="https://mahinxas.github.io/projects/client-messaging.html">
+
+  <!-- What people see when the link is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Client Messaging System: my internship project">
+  <meta property="og:description" content="During a 540 hour internship at an accounting firm in Vantaa I built a web app that staff use to send clients email and SMS reminders in Finnish or English.">
+  <meta property="og:url" content="https://mahinxas.github.io/projects/client-messaging.html">
+  <meta property="og:image" content="https://mahinxas.github.io/assets/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MD Mazharul Islam. I don’t trust an AI answer until I have tested it.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#f1f5f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c2428" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="48x48">
+  <link rel="preload" href="../fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="page">
+
+<header class="site-head">
+  <a class="site-name" href="../index.html">MD Mazharul Islam</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../projects.html" aria-current="true">Projects</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      <li class="cv-link"><a href="../assets/cv.pdf">CV (PDF)</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<div class="title">
+  <h1>How can an accounting firm send reminders to its clients from one place, in Finnish or English?</h1>
+  <p>Client Messaging System, an internship project</p>
+</div>
+
+<section class="spread">
+  <div class="q"><h2>Quick facts</h2></div>
+  <div class="a">
+    <dl class="facts">
+      <dt>Dates</dt>
+      <dd>July to November 2026, 540 hours</dd>
+      <dt>My role</dt>
+      <dd>Software Engineering Intern at Tilikartta Oy, an accounting firm in Vantaa. I was the only IT person and worked directly with the owner.</dd>
+      <dt>Tools</dt>
+      <dd>Django, PostgreSQL, Celery, Redis, Docker, Caddy</dd>
+      <dt>Status</dt>
+      <dd>Used by staff</dd>
+      <dt>Links</dt>
+      <dd>None. The code is private.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="q"><h2>Why it matters</h2></div>
+  <div class="a">
+    <p>A reminder is a simple message, but it goes to a real client. A mistake in a client list can send the wrong message to many people at once. So the app has to check the list first and keep a record of everything it sends.</p>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="q"><h2>What I did</h2></div>
+  <div class="a">
+    <p>In July I learned how the firm works and planned the system. In September I started building it, as the only developer. I tested and deployed the app, with automated tests that run on every code change. I also did a security review and wrote the handover documentation.</p>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="q"><h2>What works today</h2></div>
+  <div class="a">
+    <ul>
+      <li>Staff send clients reminders by email and SMS, in Finnish or English.</li>
+      <li>The owner assigns each client to a team member. Team members see and message only their own clients.</li>
+      <li>They import clients from CSV and Excel files, and the app checks the files for errors.</li>
+      <li>They send to many clients at once. The sending runs in the background.</li>
+      <li>They can look up the full message history.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="q"><h2>What it does not show</h2></div>
+  <div class="a">
+    <ul>
+      <li>The code is private, so you cannot check it yourself as you can with my public projects.</li>
+      <li>I have no numbers here on how much time the app saves, so I make no claim about that.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="q"><h2>Next project</h2></div>
+  <div class="a">
+    <p class="question"><a href="vuoro.html">How can staff clock in with a short code that is hard for anyone else to guess?</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <ul class="links">
+    <li><a href="mailto:mazharul.islam@centria.fi">Email</a></li>
+    <li><a href="https://github.com/mahinxas">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/mahinxas">LinkedIn</a></li>
+  </ul>
+  <p>This site uses no cookies and no trackers.</p>
+</footer>
+
+</div>
+</body>
+</html>

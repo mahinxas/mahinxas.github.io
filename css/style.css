@@ -1,0 +1,299 @@
+/* One stylesheet for every page.
+   The idea: questions on the left, evidence on the right,
+   with one margin line between them, like a lab notebook.
+   Yellow is the only accent. It marks what failed. */
+
+/* ---------- Fonts, stored in this project ---------- */
+@font-face {
+  font-family: "Besley";
+  src: url("../fonts/besley.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* ---------- Colours. Change them here only. ---------- */
+:root {
+  color-scheme: light dark;
+  --paper: #f1f5f6;
+  --paper-2: #e2eaec;      /* selected row, code blocks */
+  --ink: #12181b;
+  --pencil: #4b585e;       /* quieter text */
+  --rule: #c2cdd1;         /* lines */
+  --highlighter: #ffe23f;
+  --on-highlighter: #12181b;
+
+  --serif: "Besley", Georgia, serif;
+  --sans: "Atkinson Hyperlegible Next", Verdana, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --gutter: clamp(1.25rem, 0.4rem + 2.6vw, 2.5rem);  /* space on each side of the margin line */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c2428;
+    --paper-2: #2a353a;
+    --ink: #e9eff0;
+    --pencil: #a9b7bc;
+    --rule: #415057;
+    --highlighter: #f3d13a;
+  }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.6 var(--sans);   /* 18px */
+}
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.125rem, 1.5rem + 2.1vw, 2.875rem); line-height: 1.12; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
+h3 { font-size: 1.25rem; }
+p, ul, ol, dl, pre, table { margin: 0; }
+p, li, dd { max-width: 50ch; }   /* about 70 characters per line */
+p, li { text-wrap: pretty; }
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--pencil);
+}
+a:hover { background: var(--highlighter); color: var(--on-highlighter); text-decoration-color: currentColor; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+code, pre { font-family: var(--mono); font-size: 0.875em; }
+pre {
+  padding: 0.75rem 1rem;
+  background: var(--paper-2);
+  line-height: 1.6;
+  white-space: pre-wrap;        /* long commands wrap, they never scroll sideways */
+  overflow-wrap: anywhere;
+}
+mark { background: var(--highlighter); color: var(--on-highlighter); padding: 0 0.15em; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.skip {
+  position: absolute; left: 1rem; top: -5rem; z-index: 2;
+  padding: 0.7rem 1rem; background: var(--ink); color: var(--paper);
+}
+.skip:focus { top: 1rem; }
+
+/* ---------- The page frame ---------- */
+.page { max-width: 80rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+
+/* A "spread" is one row of the notebook: .q on the left, .a on the right. */
+.spread { border-top: 1px solid var(--rule); }
+.spread:first-child { border-top: 0; }
+.q { padding-top: 2.5rem; }
+.a { padding: 1rem 0 2.5rem; }
+.a > * + * { margin-top: 1rem; }
+.a > h3 { margin-top: 2rem; }
+.a > h3:first-child { margin-top: 0; }
+.a > h3 + p { margin-top: 0.4rem; }
+.a ul, .a ol { padding-left: 1.2em; }
+.a li + li { margin-top: 0.5rem; }
+
+@media (min-width: 62rem) {
+  .spread { display: grid; grid-template-columns: 5fr 7fr; }
+  .q { padding: 3rem var(--gutter) 3rem 0; }
+  .a { padding: 3rem 0 3rem var(--gutter); border-left: 1px solid var(--rule); }
+}
+
+/* ---------- Header and footer ---------- */
+.site-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule); padding: 0.5rem 0; }
+.site-name { display: inline-flex; align-items: center; min-height: 2.75rem; font: 600 1.125rem/1.2 var(--serif); text-decoration: none; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
+nav a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+nav a[aria-current] { font-weight: 600; box-shadow: inset 0 -3px 0 var(--ink); }   /* the page you are on */
+
+/* CV LINK SWITCH: when assets/cv.pdf exists, delete the next line and the CV link appears on every page. */
+.cv-link { display: none; }
+
+.site-foot { border-top: 1px solid var(--rule); padding: 1.25rem 0 2.5rem; color: var(--pencil); }
+
+/* ---------- Buttons and link rows ---------- */
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.button {
+  display: inline-flex; align-items: center; min-height: 3rem; padding: 0.5rem 1.25rem;
+  border: 2px solid var(--ink); border-radius: 2px;
+  font-weight: 600; text-decoration: none;
+}
+.button.solid { background: var(--ink); color: var(--paper); }
+.button:hover { background: var(--highlighter); color: var(--on-highlighter); }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding: 0; list-style: none; }
+.a .links { padding: 0; }
+.a .links li + li { margin-top: 0; }
+.links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* ---------- Home ---------- */
+.hero { padding: 2rem 0 2.5rem; }
+.hero h1 { font-size: clamp(2.625rem, 1.5rem + 4.4vw, 4.5rem); }
+.hero p { margin-top: 1.25rem; }
+.hero .claim {
+  margin-top: 0.6rem; max-width: 24em;
+  font: 500 clamp(1.375rem, 1.1rem + 1.1vw, 1.875rem)/1.3 var(--serif);
+  letter-spacing: -0.01em; text-wrap: balance;
+}
+.hero .buttons { margin-top: 1.75rem; }
+.hero .links { margin-top: 0.75rem; }
+.photo { display: block; width: 9rem; height: auto; margin-bottom: 1.5rem; }   /* the photo has a transparent background */
+
+.evidence { border-top: 1px solid var(--ink); padding: 1.75rem 0 2rem; }
+.evidence h2 { font-size: 1.5rem; }
+.evidence p { margin-top: 0.5rem; }
+.evidence p a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.evidence pre { padding: 0; background: none; font-size: 0.8125rem; }
+.proof { width: 100%; margin-top: 0.75rem; border-collapse: collapse; table-layout: fixed; line-height: 1.3; }
+.proof th { padding: 0 0 0.3rem; font-size: 0.9375rem; font-weight: 600; }
+.proof td { height: 3.25rem; padding: 0.4rem 0; border: 1px solid var(--ink); text-align: center; vertical-align: middle; }
+
+@media (max-width: 47.99rem) {
+  .hero { display: flex; flex-direction: column; }
+  .evidence > div + div { margin-top: 1.25rem; }
+  .hero .photo { order: -1; width: 11rem; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }   /* on a phone the photo comes first and fades out at the bottom */
+}
+@media (min-width: 48rem) {
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 0 clamp(2rem, 5vw, 5rem); align-items: center; padding: 3rem 0; }
+  .photo { width: clamp(15rem, 28vw, 22rem); margin: 0 0 -3rem; align-self: end; }   /* stands on the line under it */
+  .evidence { display: grid; grid-template-columns: 5fr 7fr; gap: 0 2.5rem; align-items: center; }
+  .evidence pre { font-size: 0.875rem; }
+}
+@media (min-width: 48rem) and (max-width: 61.99rem) {
+  .evidence { grid-template-columns: 1fr; gap: 1rem; }
+}
+
+/* ---------- The test grid ---------- */
+.grid-note { color: var(--pencil); font-size: 1rem; line-height: 1.5; }
+#grid { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 1rem; line-height: 1.3; }
+#grid th, #grid td { padding: 0; border-bottom: 1px solid var(--rule); font-weight: 400; text-align: center; vertical-align: middle; }
+#grid thead th { padding: 0.4rem 0.1rem; font-weight: 600; font-size: 0.9375rem; vertical-align: bottom; border-bottom-color: var(--ink); }
+#grid td + td { border-left: 1px solid var(--rule); }
+#grid tbody td:first-of-type { border-left: 1px solid var(--rule); }
+#grid tbody th { text-align: left; }
+#grid tfoot th, #grid tfoot td { padding: 0.6rem 0; border-bottom: 0; border-top: 1px solid var(--ink); font-weight: 600; }
+#grid tfoot th { padding-left: 0.6rem; text-align: left; }
+.col-task { width: 41%; }
+
+/* Row names. grid.js turns the text into a button. */
+.task-name { display: flex; align-items: center; min-height: 2.75rem; padding: 0.35rem 0.5rem 0.35rem 0.6rem; }
+button.task-name { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+button.task-name:focus-visible { outline-offset: -3px; }
+
+/* Pass is a thin grey tick. Fail is a heavy cross on yellow. The shape differs as well as the colour. */
+.mark { width: 1.05rem; height: 1.05rem; fill: none; stroke: var(--pencil); stroke-width: 2; vertical-align: -0.12em; }
+td.fail { background: var(--highlighter); color: var(--on-highlighter); }
+.fail .mark { stroke: var(--on-highlighter); stroke-width: 3; }
+
+/* The row that matters most */
+.key th, .key td { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink) !important; }
+.key .task-name { font-weight: 700; min-height: 4rem; }
+.said { display: block; margin-top: 0.15rem; font-weight: 700; }
+
+/* What each task was */
+.detail td { text-align: left !important; border-left: 0 !important; background: var(--paper-2); }
+.detail-body { padding: 0.9rem 0.75rem 1.1rem; }
+.detail-body p + *, .detail-body pre + * { margin-top: 0.5rem; }
+.detail-body pre { padding: 0; background: none; }
+.detail-body b { font-weight: 700; }
+
+@media (max-width: 61.99rem) {
+  .detail-body > div + div { margin-top: 0.75rem; }
+  /* A plus or minus shows that a row opens. */
+  button.task-name { justify-content: space-between; gap: 0.4rem; }
+  button.task-name::after { content: "+"; flex: none; color: var(--pencil); font-weight: 700; }
+  button.task-name[aria-expanded="true"]::after { content: "\2212"; }
+}
+@media (max-width: 30rem) {
+  #grid { font-size: 0.9375rem; }
+  #grid thead th { font-size: 0.8125rem; line-height: 1.2; }
+  .col-task { width: 42%; }
+  .task-name, #grid tfoot th { padding-left: 0; }
+  .said, .proof th { font-size: 0.8125rem; }
+}
+@media (min-width: 62rem) {
+  .said { display: inline; margin: 0 0 0 0.35rem; }
+  /* With JavaScript on, the open task is shown in a fixed space under the table,
+     so nothing on the page jumps when the mouse moves over the rows. */
+  .has-panel { position: relative; padding-bottom: 10.25rem; }
+  .has-panel .detail td { padding: 0; border: 0; background: none; line-height: 0; }
+  .has-panel .detail-body {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 9.5rem;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 0 1.5rem; align-content: start;
+    padding: 0.9rem 1rem; background: var(--paper-2); font-size: 1rem; line-height: 1.45;
+  }
+  .has-panel .detail-body pre { font-size: 0.8125rem; }
+  .has-panel .is-open > * { background-color: var(--paper-2); }
+  .has-panel .is-open > .fail { background-color: var(--highlighter); }
+  .has-panel .is-open > th { box-shadow: inset 4px 0 0 var(--ink); }
+}
+@media (min-width: 62rem) and (max-width: 74.99rem) {
+  /* Small laptops: the columns are narrower, so the task text needs more height. */
+  .has-panel { padding-bottom: 12.25rem; }
+  .has-panel .detail-body { height: 11.5rem; }
+  .said { display: block; margin: 0.1rem 0 0; }
+}
+@media (min-width: 62rem) and (pointer: fine) {
+  /* Tighter rows for a mouse, so the whole grid fits on a laptop screen. */
+  .task-name { min-height: 2.3rem; padding-top: 0.2rem; padding-bottom: 0.2rem; }
+  .key .task-name { min-height: 3.1rem; }
+}
+
+/* ---------- Projects page ---------- */
+.question { font-family: var(--serif); font-weight: 600; letter-spacing: -0.012em; text-wrap: balance; font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem); line-height: 1.25; }
+.question a { text-decoration-color: var(--rule); }
+.who { margin-top: 0.75rem; color: var(--pencil); }
+.lead { font-size: 1.25rem; font-weight: 600; line-height: 1.45; }
+
+/* ---------- Facts lists and ordinary tables ---------- */
+.facts { display: grid; }
+.facts dt { padding-top: 0.6rem; font-weight: 700; }
+.facts dd { margin: 0; padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); max-width: none; }
+.facts dd:last-child { border-bottom: 0; }
+.facts dt:first-of-type { padding-top: 0; }
+@media (min-width: 40rem) {
+  .facts { grid-template-columns: 9rem 1fr; }
+  .facts dt, .facts dd { padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+  .facts dt { padding-right: 1.5rem; }
+  .facts dt:first-of-type, .facts dd:first-of-type { padding-top: 0; }
+  .facts dt:last-of-type { border-bottom: 0; }
+}
+.data { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.4; }
+.data caption { padding-bottom: 0.5rem; text-align: left; color: var(--pencil); }
+.data th, .data td { padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; font-weight: 400; }
+.data thead th { border-bottom-color: var(--ink); font-weight: 700; vertical-align: bottom; }
+.data tbody th { font-weight: 600; }
+.a > .data, .a > .data + * { margin-top: 1.75rem; }
+
+/* ---------- Project pages ---------- */
+.title { padding: clamp(2rem, 1rem + 4vw, 4rem) 0 clamp(2rem, 1rem + 3vw, 3.25rem); }
+.title h1 { max-width: 27ch; }
+.title p { margin-top: 1rem; color: var(--pencil); }
+.title + .spread { border-top: 1px solid var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }   /* the only motion on the site */
+}
+
+/* ---------- Print: keep it plain ---------- */
+@media print {
+  nav, .skip, .buttons { display: none; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+}
