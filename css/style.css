@@ -48,6 +48,9 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+/* Stop the page from stretching and springing back when you swipe with two fingers on a trackpad.
+   Normal scrolling, zooming and swiping back still work. */
+html { overflow-x: hidden; overscroll-behavior-y: none; }
 body {
   margin: 0;
   background: var(--paper);
